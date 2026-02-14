@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)http://127.0.0.1:5500/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    color: white;
+}
+
+/* Falling Hearts */
+.falling-heart {
+    position: fixed;
+    top: -10px;
+    color: #ff2e63;
+    animation: fall linear forwards;
+    z-index: 0;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Heading */
+h1 {
+    margin-top: 60px;
+    font-size: 50px;
+    position: relative;
+    z-index: 2;
+    text-shadow: 2px 2px 15px #ff0066;
+}
+
+/* Mood Container */
+.container {
+    margin-top: 80px;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Heart Shape */
+.heart-box {
+    width: 150px;
+    height: 150px;
+    background: #ff4d6d;
+    position: relative;
+    transform: rotate(-45deg);
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.heart-box::before,
+.heart-box::after {
+    content: "";
+    width: 150px;
+    height: 150px;
+    background: #ff4d6d;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart-box::before {
+    top: -75px;
+    left: 0;
+}
+
+.heart-box::after {
+    left: 75px;
+    top: 0;
+}
+
+.heart-box span {
+    transform: rotate(45deg);
+    font-size: 22px;
+    font-weight: bold;
+    z-index: 3;
+}
+
+.heart-box:hover {
+    transform: rotate(-45deg) scale(1.1);
+    background: #ff0066;
+}
+
+#quote {
+    margin-top: 60px;
+    font-size: 24px;
+    font-weight: bold;
+    position: relative;
+    z-index: 2;
+    min-height: 50px;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<h1>WILL YOU BE MY VALENTINE ❤️</h1>
+
+<div class="container">
+    <div class="heart-box" onclick="showQuote(&#39;happy&#39;)">
+        <span>Happy 😊</span>
+    </div>
+
+    <div class="heart-box" onclick="showQuote(&#39;sad&#39;)">
+        <span>Sad 😢</span>
+    </div>
+
+    <div class="heart-box" onclick="showQuote(&#39;angry&#39;)">
+        <span>Angry 😡</span>
+    </div>
+</div>
+
+<div id="quote">Even when you're angry, you're still my favorite person! 🔥❤️</div>
+
+
+<script>
+
+/* Falling Hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("falling-heart");
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 25 + 15) + "px";
+
+    let duration = Math.random() * 3 + 4;
+    heart.style.animationDuration = duration + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, duration * 1000);
+}
+
+setInterval(createHeart, 150);
+
+/* Quotes */
+function showQuote(mood) {
+    const quote = document.getElementById("quote");
+
+    if (mood === "happy") {
+        quote.innerHTML = "You smile, and my whole world lights up! 💖";
+    }
+    else if (mood === "sad") {
+        quote.innerHTML = "Even on your saddest days, I will hold your hand forever. 🌹";
+    }
+    else if (mood === "angry") {
+        quote.innerHTML = "Even when you're angry, you're still my favorite person! 🔥❤️";
+    }
+}
+
+</script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+<div class="falling-heart" style="left: 39.0185vw; font-size: 22.7512px; animation-duration: 6.85115s;">❤</div><div class="falling-heart" style="left: 49.4637vw; font-size: 16.59px; animation-duration: 6.48413s;">❤</div><div class="falling-heart" style="left: 8.36841vw; font-size: 31.9682px; animation-duration: 6.16937s;">❤</div><div class="falling-heart" style="left: 33.3037vw; font-size: 17.9854px; animation-duration: 5.96164s;">❤</div><div class="falling-heart" style="left: 89.5136vw; font-size: 24.3837px; animation-duration: 6.07621s;">❤</div><div class="falling-heart" style="left: 91.3039vw; font-size: 26.3318px; animation-duration: 5.13063s;">❤</div><div class="falling-heart" style="left: 19.5648vw; font-size: 32.4922px; animation-duration: 5.2548s;">❤</div><div class="falling-heart" style="left: 66.2418vw; font-size: 34.5368px; animation-duration: 4.60665s;">❤</div><div class="falling-heart" style="left: 52.8503vw; font-size: 17.7506px; animation-duration: 6.6178s;">❤</div><div class="falling-heart" style="left: 47.6922vw; font-size: 21.1957px; animation-duration: 5.7184s;">❤</div><div class="falling-heart" style="left: 5.87322vw; font-size: 18.9118px; animation-duration: 4.56651s;">❤</div><div class="falling-heart" style="left: 97.6967vw; font-size: 17.531px; animation-duration: 4.41897s;">❤</div><div class="falling-heart" style="left: 37.546vw; font-size: 24.1117px; animation-duration: 6.29737s;">❤</div><div class="falling-heart" style="left: 84.5642vw; font-size: 34.0302px; animation-duration: 4.23333s;">❤</div><div class="falling-heart" style="left: 58.6335vw; font-size: 37.1965px; animation-duration: 4.36617s;">❤</div><div class="falling-heart" style="left: 11.4759vw; font-size: 17.7626px; animation-duration: 6.69349s;">❤</div><div class="falling-heart" style="left: 51.1559vw; font-size: 20.0715px; animation-duration: 5.93236s;">❤</div><div class="falling-heart" style="left: 77.5021vw; font-size: 16.292px; animation-duration: 6.43175s;">❤</div><div class="falling-heart" style="left: 73.6827vw; font-size: 18.027px; animation-duration: 4.44477s;">❤</div><div class="falling-heart" style="left: 22.0785vw; font-size: 35.4435px; animation-duration: 5.2709s;">❤</div><div class="falling-heart" style="left: 86.6289vw; font-size: 26.9886px; animation-duration: 5.51408s;">❤</div><div class="falling-heart" style="left: 18.2016vw; font-size: 31.3842px; animation-duration: 6.00092s;">❤</div><div class="falling-heart" style="left: 10.0022vw; font-size: 26.4294px; animation-duration: 6.43618s;">❤</div><div class="falling-heart" style="left: 60.413vw; font-size: 19.3536px; animation-duration: 5.54003s;">❤</div><div class="falling-heart" style="left: 15.4636vw; font-size: 30.8959px; animation-duration: 4.96442s;">❤</div><div class="falling-heart" style="left: 65.2245vw; font-size: 22.333px; animation-duration: 5.42559s;">❤</div><div class="falling-heart" style="left: 65.2491vw; font-size: 35.1895px; animation-duration: 4.99433s;">❤</div><div class="falling-heart" style="left: 95.6808vw; font-size: 31.1555px; animation-duration: 4.30607s;">❤</div><div class="falling-heart" style="left: 86.6921vw; font-size: 15.8068px; animation-duration: 4.20542s;">❤</div><div class="falling-heart" style="left: 1.0807vw; font-size: 21.8587px; animation-duration: 5.90599s;">❤</div><div class="falling-heart" style="left: 16.4389vw; font-size: 32.3096px; animation-duration: 5.72674s;">❤</div><div class="falling-heart" style="left: 47.3261vw; font-size: 38.1516px; animation-duration: 5.84212s;">❤</div><div class="falling-heart" style="left: 83.9259vw; font-size: 24.8817px; animation-duration: 4.91173s;">❤</div><div class="falling-heart" style="left: 92.9429vw; font-size: 30.2496px; animation-duration: 4.45006s;">❤</div><div class="falling-heart" style="left: 15.4047vw; font-size: 20.9951px; animation-duration: 4.56328s;">❤</div><div class="falling-heart" style="left: 11.1121vw; font-size: 36.46px; animation-duration: 5.21815s;">❤</div><div class="falling-heart" style="left: 92.6458vw; font-size: 34.4788px; animation-duration: 5.23319s;">❤</div><div class="falling-heart" style="left: 83.3478vw; font-size: 34.6276px; animation-duration: 6.40819s;">❤</div></body></html>
